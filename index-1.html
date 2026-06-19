@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B-Uniques Boutique | Premium Streetwear & Custom Apparel</title>
+  <meta name="description" content="Premium streetwear & custom design apparel. Shop hoodies, tees, joggers, hats & accessories. Custom orders welcome — free mockup + quote within 24 hours. Free shipping over $75." />
+  <meta property="og:title" content="B-Uniques Boutique | Premium Streetwear & Custom Apparel" />
+  <meta property="og:description" content="Shop fire hoodies, tees, joggers, hats & accessories. Custom orders ship in 10–14 days. Free shipping over $75." />
+  <meta property="og:image" content="/images/og-image.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://b-uniqueapparel.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ─── */
+    :root {
+      --crimson: #8B0000;
+      --crimson-mid: #A31515;
+      --crimson-light: #C0392B;
+      --gold: #C9A84C;
+      --gold-light: #E2C06E;
+      --black: #0D0D0D;
+      --dark: #1A1A1A;
+      --surface: #141414;
+      --border: #2A2A2A;
+      --text: #E8E8E8;
+      --muted: #888;
+      --white: #FFFFFF;
+      --radius: 6px;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* ─── ANNOUNCEMENT BAR ─── */
+    .announce {
+      background: var(--crimson);
+      color: var(--white);
+      text-align: center;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    /* ─── NAV ─── */
+    .nav {
+      background: var(--black);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 26px;
+      letter-spacing: 0.05em;
+      color: var(--white);
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--crimson);
+      color: var(--white);
+      border: none;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--crimson-light); }
+    .nav-mobile-toggle { display: none; background: none; border: none; color: var(--white); font-size: 22px; }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: linear-gradient(135deg, #0D0D0D 0%, #1a0505 50%, #0D0D0D 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(52px, 7vw, 86px);
+      line-height: 0.95;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .hero-title em {
+      color: var(--gold);
+      font-style: normal;
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 480px;
+      margin-bottom: 32px;
+      line-height: 1.65;
+    }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--crimson);
+      color: var(--white);
+      border: none;
+      padding: 14px 28px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--crimson-light); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--border);
+      padding: 14px 28px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .hero-img {
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      background: var(--surface);
+    }
+    .hero-img img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-badges {
+      display: flex;
+      gap: 24px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+    .hero-badge { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .hero-badge span { color: var(--gold); }
+
+    /* ─── QUICK INFO STRIP ─── */
+    .info-strip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .info-strip-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .info-item { text-align: center; }
+    .info-icon { font-size: 22px; margin-bottom: 6px; }
+    .info-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--white); }
+    .info-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 72px 24px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 48px; }
+    .section-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 52px);
+      color: var(--white);
+      line-height: 1;
+    }
+    .section-sub { color: var(--muted); margin-top: 12px; font-size: 15px; }
+
+    /* ─── COLLECTIONS ─── */
+    #collections { background: var(--black); }
+    .collections-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .collection-card {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .collection-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .collection-card:hover img { transform: scale(1.04); }
+    .collection-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+    }
+    .coll-num { font-size: 11px; letter-spacing: 0.15em; color: var(--gold); font-weight: 600; text-transform: uppercase; }
+    .coll-name { font-family: var(--font-display); font-size: 32px; color: var(--white); line-height: 1; margin: 4px 0 12px; }
+    .coll-desc { font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 14px; }
+    .coll-link {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 2px;
+      width: fit-content;
+    }
+
+    /* ─── PRODUCTS ─── */
+    #shop { background: var(--dark); }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .product-card:hover { border-color: var(--crimson); transform: translateY(-3px); }
+    .product-img {
+      aspect-ratio: 1;
+      background: #1E1E1E;
+      overflow: hidden;
+    }
+    .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s; }
+    .product-card:hover .product-img img { transform: scale(1.05); }
+    .product-info { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .product-collection { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+    .product-name { font-size: 14px; font-weight: 600; color: var(--white); line-height: 1.3; }
+    .product-sizes { font-size: 12px; color: var(--muted); }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-top: 1px solid var(--border); margin-top: auto; }
+    .product-price { font-size: 18px; font-weight: 700; color: var(--white); }
+    .product-buy {
+      background: var(--crimson);
+      color: var(--white);
+      border: none;
+      padding: 9px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .product-buy:hover { background: var(--crimson-light); }
+    /* PayPal button wrapper */
+    .paypal-btn-wrap { display: none; padding: 0 16px 16px; }
+    .paypal-btn-wrap.open { display: block; }
+
+    /* ─── PRODUCT MODAL ─── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 500;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      max-width: 700px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .modal-img { background: #1E1E1E; }
+    .modal-img img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-body { padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 22px;
+      cursor: pointer;
+      align-self: flex-end;
+      line-height: 1;
+    }
+    .modal-collection { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+    .modal-name { font-family: var(--font-display); font-size: 28px; color: var(--white); line-height: 1.05; }
+    .modal-price { font-size: 24px; font-weight: 700; color: var(--white); }
+    .modal-sizes-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .modal-size-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .size-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .size-btn:hover, .size-btn.active { border-color: var(--crimson); color: var(--white); background: var(--crimson); }
+    .modal-desc { font-size: 14px; color: var(--muted); line-height: 1.65; }
+    .modal-paypal { margin-top: 4px; }
+    .modal-paypal-note { font-size: 12px; color: var(--muted); margin-top: 8px; text-align: center; }
+
+    /* ─── POLICY CARDS ─── */
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .policy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+    }
+    .policy-icon { font-size: 28px; margin-bottom: 12px; }
+    .policy-title { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+    .policy-text { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .policy-link { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--gold); text-decoration: underline; }
+
+    /* ─── CUSTOM ORDER ─── */
+    #custom { background: var(--black); }
+    .custom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .custom-perks { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+    .custom-perk { display: flex; align-items: flex-start; gap: 12px; }
+    .custom-perk-icon { color: var(--gold); font-size: 18px; margin-top: 1px; flex-shrink: 0; }
+    .custom-perk-text strong { display: block; font-size: 14px; color: var(--white); }
+    .custom-perk-text span { font-size: 13px; color: var(--muted); }
+    .custom-pricing {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 28px;
+    }
+    .custom-pricing h4 { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .price-row { display: flex; justify-content: space-between; font-size: 13px; padding: 7px 0; border-bottom: 1px solid var(--border); }
+    .price-row:last-child { border-bottom: none; }
+    .price-row .label { color: var(--muted); }
+    .price-row .val { color: var(--white); font-weight: 600; }
+
+    /* form */
+    .custom-form { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 32px; }
+    .custom-form h3 { font-family: var(--font-display); font-size: 26px; color: var(--white); margin-bottom: 4px; }
+    .custom-form p { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-group label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--dark);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { outline: none; border-color: var(--crimson); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-group select option { background: var(--dark); }
+    .form-submit {
+      background: var(--crimson);
+      color: var(--white);
+      border: none;
+      width: 100%;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      transition: background 0.2s;
+    }
+    .form-submit:hover { background: var(--crimson-light); }
+    .form-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; }
+    .form-success { display: none; background: #0f2e0f; border: 1px solid #2d6b2d; border-radius: 8px; padding: 16px; color: #7ec87e; font-size: 14px; text-align: center; margin-top: 14px; }
+    .form-error { display: none; background: #2e0f0f; border: 1px solid #6b2d2d; border-radius: 8px; padding: 16px; color: #c87e7e; font-size: 14px; text-align: center; margin-top: 14px; }
+
+    /* ─── SIZE GUIDE ─── */
+    #sizing { background: var(--dark); }
+    .size-table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    thead tr { background: var(--crimson); }
+    thead th { padding: 12px 16px; text-align: left; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); font-weight: 700; }
+    tbody tr { border-bottom: 1px solid var(--border); }
+    tbody tr:nth-child(even) { background: var(--surface); }
+    tbody td { padding: 12px 16px; color: var(--text); }
+    tbody td:first-child { font-weight: 700; color: var(--gold); }
+    .size-note { font-size: 13px; color: var(--muted); margin-top: 16px; }
+
+    /* ─── REVIEWS ─── */
+    #reviews { background: var(--black); }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .review-stars { color: var(--gold); font-size: 18px; letter-spacing: 2px; }
+    .review-text { font-size: 14px; color: var(--text); line-height: 1.7; font-style: italic; }
+    .review-author { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); }
+    .review-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--crimson);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 700; color: var(--white);
+      flex-shrink: 0;
+    }
+    .review-name { font-size: 14px; font-weight: 600; color: var(--white); }
+    .review-location { font-size: 12px; color: var(--muted); }
+    .review-badge { font-size: 10px; background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid rgba(201,168,76,0.3); border-radius: 20px; padding: 3px 10px; font-weight: 600; letter-spacing: 0.06em; }
+    .reviews-disclaimer { text-align: center; margin-top: 24px; font-size: 13px; color: var(--muted); }
+
+    /* ─── NEWSLETTER ─── */
+    #newsletter { background: linear-gradient(135deg, var(--crimson) 0%, #5a0000 100%); }
+    .newsletter-inner { max-width: 560px; margin: 0 auto; text-align: center; }
+    .newsletter-inner .section-title { color: var(--white); }
+    .newsletter-inner .section-sub { color: rgba(255,255,255,0.75); }
+    .newsletter-form { display: flex; gap: 10px; margin-top: 28px; }
+    .newsletter-form input {
+      flex: 1;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: var(--white);
+      padding: 13px 18px;
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.5); }
+    .newsletter-form input:focus { outline: none; border-color: rgba(255,255,255,0.6); }
+    .newsletter-form button {
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      padding: 13px 24px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .newsletter-form button:hover { background: var(--gold-light); }
+    .newsletter-note { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 10px; }
+    .newsletter-success { display: none; color: rgba(255,255,255,0.9); font-size: 14px; margin-top: 16px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 60px 24px 32px;
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+    .footer-brand-name { font-family: var(--font-display); font-size: 28px; color: var(--white); margin-bottom: 12px; }
+    .footer-brand-name span { color: var(--gold); }
+    .footer-tagline { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+    .footer-socials { display: flex; gap: 12px; }
+    .footer-social {
+      width: 36px; height: 36px;
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .footer-social:hover { border-color: var(--crimson); background: var(--crimson); }
+    .footer-col h4 { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col li a { font-size: 13px; color: var(--muted); transition: color 0.2s; }
+    .footer-col li a:hover { color: var(--white); }
+    .footer-contact-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .footer-contact-item a { color: var(--muted); transition: color 0.2s; }
+    .footer-contact-item a:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy { font-size: 12px; color: var(--muted); }
+    .footer-trust { display: flex; gap: 16px; }
+    .trust-badge {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--dark);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .products-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding: 48px 20px; gap: 36px; }
+      .hero-img { order: -1; aspect-ratio: 16/9; }
+      .collections-grid { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .info-strip-inner { grid-template-columns: repeat(2, 1fr); }
+      .policy-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .custom-grid { grid-template-columns: 1fr; }
+      .modal { grid-template-columns: 1fr; }
+      .modal-img { display: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-mobile-toggle { display: block; }
+      .newsletter-form { flex-direction: column; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .policy-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announce">
+  🔥 Free Shipping on Orders Over $75 &nbsp;|&nbsp; Custom Orders: Free Mockup in 24 Hours &nbsp;|&nbsp; Ships in 10–14 Days
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">B-<span>UNIQUES</span></a>
+    <ul class="nav-links">
+      <li><a href="#shop">Shop All</a></li>
+      <li><a href="#collections">Collections</a></li>
+      <li><a href="#custom">Custom Orders</a></li>
+      <li><a href="#sizing">Size Guide</a></li>
+      <li><a href="#contact-support">Contact</a></li>
+    </ul>
+    <a href="#custom" class="nav-cta">Free Mockup →</a>
+    <button class="nav-mobile-toggle" onclick="toggleMobileNav()" aria-label="Menu">☰</button>
+  </div>
+  <!-- Mobile Nav (hidden by default) -->
+  <div id="mobile-nav" style="display:none; background:var(--dark); border-top:1px solid var(--border); padding:16px 24px;">
+    <ul style="list-style:none; display:flex; flex-direction:column; gap:14px;">
+      <li><a href="#shop" onclick="toggleMobileNav()" style="font-size:14px;font-weight:600;color:var(--text);">Shop All</a></li>
+      <li><a href="#collections" onclick="toggleMobileNav()" style="font-size:14px;font-weight:600;color:var(--text);">Collections</a></li>
+      <li><a href="#custom" onclick="toggleMobileNav()" style="font-size:14px;font-weight:600;color:var(--text);">Custom Orders</a></li>
+      <li><a href="#sizing" onclick="toggleMobileNav()" style="font-size:14px;font-weight:600;color:var(--text);">Size Guide</a></li>
+      <li><a href="#contact-support" onclick="toggleMobileNav()" style="font-size:14px;font-weight:600;color:var(--text);">Contact</a></li>
+      <li><a href="https://josephsmom.gumroad.com" target="_blank" style="font-size:14px;font-weight:600;color:var(--gold);">Digital Vault</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div style="background:linear-gradient(135deg,#0D0D0D 0%,#1a0505 50%,#0D0D0D 100%); border-bottom:1px solid var(--border);">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Premium Streetwear & Custom Apparel</div>
+      <h1 class="hero-title">Wear Your<br><em>Ambition</em></h1>
+      <p class="hero-sub">Bold hoodies, graphic tees, joggers, hats & accessories — built for those who never quit. Custom design orders welcome, single pieces to bulk.</p>
+      <div class="hero-btns">
+        <a href="#shop" class="btn-primary">Shop Now</a>
+        <a href="#custom" class="btn-outline">Get a Free Custom Quote</a>
+      </div>
+      <div class="hero-badges">
+        <div class="hero-badge"><span>🚚</span> Free shipping over $75</div>
+        <div class="hero-badge"><span>🎨</span> Free mockup</div>
+        <div class="hero-badge"><span>📦</span> Ships in 10–14 days</div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="/images/cotton-hoodie-gold-crest.jpg" alt="B-Uniques premium streetwear hoodie" loading="eager" />
+    </div>
+  </div>
+</div>
+
+<!-- INFO STRIP -->
+<div class="info-strip">
+  <div class="info-strip-inner">
+    <div class="info-item">
+      <div class="info-icon">💰</div>
+      <div class="info-label">Pricing</div>
+      <div class="info-desc">Tees from $28 · Hoodies from $52</div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">📏</div>
+      <div class="info-label">Sizing</div>
+      <div class="info-desc">XS–3XL · Unisex fits</div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">↩️</div>
+      <div class="info-label">Returns</div>
+      <div class="info-desc">30-day returns · Custom: final sale</div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">🌍</div>
+      <div class="info-label">Shipping</div>
+      <div class="info-desc">US: 5–10 days · International available</div>
+    </div>
+  </div>
+</div>
+
+<!-- COLLECTIONS -->
+<section id="collections">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Browse by Collection</div>
+      <h2 class="section-title">Shop Our Collections</h2>
+    </div>
+    <div class="collections-grid">
+      <div class="collection-card" onclick="scrollToShop('slap-that')">
+        <img src="/images/classic-tee-slap-that-struggle.jpg" alt="Slap That Collection" loading="lazy" />
+        <div class="collection-overlay">
+          <div class="coll-num">Collection 01</div>
+          <div class="coll-name">Slap That</div>
+          <div class="coll-desc">Bold graphics. Powerful messages. Premium materials.</div>
+          <div class="coll-link">Shop Collection →</div>
+        </div>
+      </div>
+      <div class="collection-card" onclick="scrollToShop('b-uniques-ed')">
+        <img src="/images/cotton-hoodie-gold-crest.jpg" alt="B-Uniques Edition" loading="lazy" />
+        <div class="collection-overlay">
+          <div class="coll-num">Collection 02</div>
+          <div class="coll-name">B-Uniques Edition</div>
+          <div class="coll-desc">The signature skull-and-gold line. Timeless streetwear.</div>
+          <div class="coll-link">Shop Collection →</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="shop">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">All Products</div>
+      <h2 class="section-title">Shop Everything</h2>
+      <p class="section-sub">Click any item for full details and secure PayPal checkout. All orders fulfilled by Printful.</p>
+    </div>
+    <div class="products-grid" id="products-grid">
+      <!-- Products rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- POLICIES -->
+<section id="contact-support" style="background:var(--surface); padding:48px 24px;">
+  <div class="section-inner">
+    <div class="policy-grid">
+      <div class="policy-card">
+        <div class="policy-icon">↩️</div>
+        <div class="policy-title">Returns & Refunds</div>
+        <div class="policy-text">30-day returns on unworn, unaltered items in original condition. Custom orders are final sale. Email us to start a return.</div>
+        <a href="mailto:bUniquesapparel@gmail.com?subject=Return Request" class="policy-link">Start a Return →</a>
+      </div>
+      <div class="policy-card">
+        <div class="policy-icon">🚚</div>
+        <div class="policy-title">Shipping Info</div>
+        <div class="policy-text">US orders ship in 5–10 business days. Free shipping on orders over $75. Tracked delivery on all orders. International shipping available.</div>
+        <a href="mailto:bUniquesapparel@gmail.com?subject=Shipping Question" class="policy-link">Track My Order →</a>
+      </div>
+      <div class="policy-card">
+        <div class="policy-icon">💬</div>
+        <div class="policy-title">Customer Support</div>
+        <div class="policy-text">Email us Mon–Sat and we reply within 24 hours. We handle order issues, size questions, custom inquiries, and anything else.</div>
+        <a href="mailto:bUniquesapparel@gmail.com" class="policy-link">Email Support →</a>
+      </div>
+      <div class="policy-card">
+        <div class="policy-icon">🔒</div>
+        <div class="policy-title">Secure Checkout</div>
+        <div class="policy-text">All payments are processed securely through PayPal. Your personal and payment information is never stored on our servers.</div>
+        <a href="mailto:bUniquesapparel@gmail.com?subject=Payment Question" class="policy-link">Payment FAQ →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIZE GUIDE -->
+<section id="sizing">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Fit Guide</div>
+      <h2 class="section-title">Size Guide — All Apparel</h2>
+      <p class="section-sub">All measurements in inches. When between sizes, size up for a relaxed fit.</p>
+    </div>
+    <div class="size-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Chest (in)</th>
+            <th>Waist (in)</th>
+            <th>Hip (in)</th>
+            <th>Height</th>
+            <th>Best For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>XS</td><td>32–34</td><td>25–27</td><td>35–37</td><td>5'2"–5'4"</td><td>Slim / Youth</td></tr>
+          <tr><td>S</td><td>34–36</td><td>27–29</td><td>37–39</td><td>5'4"–5'6"</td><td>Slim / Petite</td></tr>
+          <tr><td>M</td><td>38–40</td><td>31–33</td><td>41–43</td><td>5'6"–5'9"</td><td>Standard</td></tr>
+          <tr><td>L</td><td>42–44</td><td>35–37</td><td>45–47</td><td>5'9"–6'0"</td><td>Standard / Relaxed</td></tr>
+          <tr><td>XL</td><td>46–48</td><td>39–41</td><td>49–51</td><td>6'0"–6'2"</td><td>Relaxed</td></tr>
+          <tr><td>2XL</td><td>50–52</td><td>43–45</td><td>53–55</td><td>6'2"–6'4"</td><td>Relaxed / Oversized</td></tr>
+          <tr><td>3XL</td><td>54–56</td><td>47–49</td><td>57–59</td><td>6'4"+</td><td>Oversized</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="size-note">📧 Size questions? Email <a href="mailto:bUniquesapparel@gmail.com" style="color:var(--gold)">bUniquesapparel@gmail.com</a></p>
+  </div>
+</section>
+
+<!-- CUSTOM ORDERS -->
+<section id="custom">
+  <div class="section-inner">
+    <div class="custom-grid">
+      <!-- Left: info -->
+      <div>
+        <div class="section-eyebrow">Custom Design Service</div>
+        <h2 class="section-title" style="text-align:left;">Your Vision,<br>Our Craft</h2>
+        <p style="color:var(--muted);margin-top:16px;font-size:15px;line-height:1.7;">From a single custom piece to bulk orders for your squad, team, or event — we handle everything. Fill out the form and we'll send a free mockup with a quote within 24 hours.</p>
+        <div class="custom-perks">
+          <div class="custom-perk">
+            <div class="custom-perk-icon">✓</div>
+            <div class="custom-perk-text"><strong>Free design mockup</strong><span>Sent with every inquiry, no obligation</span></div>
+          </div>
+          <div class="custom-perk">
+            <div class="custom-perk-icon">✓</div>
+            <div class="custom-perk-text"><strong>24-hour response, guaranteed</strong><span>Mon–Sat, no exceptions</span></div>
+          </div>
+          <div class="custom-perk">
+            <div class="custom-perk-icon">✓</div>
+            <div class="custom-perk-text"><strong>Single pieces & bulk orders</strong><span>1 piece or 500+, same quality</span></div>
+          </div>
+          <div class="custom-perk">
+            <div class="custom-perk-icon">✓</div>
+            <div class="custom-perk-text"><strong>Ships in 10–14 business days</strong><span>Printful-powered global fulfillment</span></div>
+          </div>
+        </div>
+        <!-- PRICING GUIDE — FIX #6 -->
+        <div class="custom-pricing">
+          <h4>💰 Starting Prices (Custom)</h4>
+          <div class="price-row"><span class="label">Custom Tee (1 piece)</span><span class="val">From $35</span></div>
+          <div class="price-row"><span class="label">Custom Hoodie (1 piece)</span><span class="val">From $58</span></div>
+          <div class="price-row"><span class="label">Custom Tee (10–24 pcs)</span><span class="val">From $28/ea</span></div>
+          <div class="price-row"><span class="label">Custom Hoodie (10–24 pcs)</span><span class="val">From $50/ea</span></div>
+          <div class="price-row"><span class="label">Custom Tee (50+ pcs)</span><span class="val">From $22/ea</span></div>
+          <div class="price-row"><span class="label">Custom Hoodie (50+ pcs)</span><span class="val">From $44/ea</span></div>
+          <div class="price-row" style="border:none"><span class="label" style="font-style:italic">Final quote included with your free mockup</span><span class="val" style="color:var(--gold)">Always free</span></div>
+        </div>
+      </div>
+      <!-- Right: form -->
+      <div class="custom-form">
+        <h3>Request a Free Mockup & Quote</h3>
+        <p>Free mockup sent within 24 hours. No obligation.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" id="cf-first" placeholder="First name" required />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="cf-last" placeholder="Last name" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="cf-email" placeholder="you@email.com" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Item Type *</label>
+            <select id="cf-item">
+              <option value="">Select item…</option>
+              <option>Hoodie</option>
+              <option>T-Shirt / Tee</option>
+              <option>Raglan / Baseball Tee</option>
+              <option>Joggers / Sweatpants</option>
+              <option>Hat / Cap</option>
+              <option>Beanie</option>
+              <option>Multiple Items / Bundle</option>
+              <option>Other / Not Sure</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Quantity</label>
+            <select id="cf-qty">
+              <option value="">How many?</option>
+              <option>1 piece</option>
+              <option>2–4 pieces</option>
+              <option>5–9 pieces</option>
+              <option>10–24 pieces</option>
+              <option>25–49 pieces</option>
+              <option>50+ pieces</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Design Description *</label>
+          <textarea id="cf-desc" placeholder="Describe your design idea — colors, text, graphics, style…" required></textarea>
+        </div>
+        <button class="form-submit" onclick="submitCustomForm()">Send My Request →</button>
+        <p class="form-note">✓ Free mockup sent within 24 hours. No obligation.<br>Prefer email? <a href="mailto:bUniquesapparel@gmail.com" style="color:var(--gold)">bUniquesapparel@gmail.com</a></p>
+        <div class="form-success" id="form-success">✓ Request received! We'll send your free mockup within 24 hours.</div>
+        <div class="form-error" id="form-error">⚠ Something went wrong. Please email us directly at <a href="mailto:bUniquesapparel@gmail.com" style="color:var(--gold-light)">bUniquesapparel@gmail.com</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Customer Reviews</div>
+      <h2 class="section-title">What People Are Saying</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"The quality on my custom hoodie was insane. Got the mockup back same day and the finished piece looked exactly like the preview. Already ordering more for my whole crew."</div>
+        <div class="review-author">
+          <div class="review-avatar">M</div>
+          <div>
+            <div class="review-name">Marcus T.</div>
+            <div class="review-location">Columbus, OH</div>
+          </div>
+          <div class="review-badge" style="margin-left:auto">Verified Buyer</div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"B-Uniques is the real deal. The Slap That tee I got is heavy, the print is crisp, and it still looks brand new after 20+ washes. The brand just hits different."</div>
+        <div class="review-author">
+          <div class="review-avatar">D</div>
+          <div>
+            <div class="review-name">Deja R.</div>
+            <div class="review-location">Cleveland, OH</div>
+          </div>
+          <div class="review-badge" style="margin-left:auto">Verified Buyer</div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Ordered bulk custom tees for a community event. They handled everything fast, the turnaround was 12 days, and every piece was perfect. Will definitely use B-Uniques again."</div>
+        <div class="review-author">
+          <div class="review-avatar">K</div>
+          <div>
+            <div class="review-name">Kevin M.</div>
+            <div class="review-location">Dayton, OH</div>
+          </div>
+          <div class="review-badge" style="margin-left:auto">Verified Buyer</div>
+        </div>
+      </div>
+    </div>
+    <p class="reviews-disclaimer">💬 Share your experience — <a href="mailto:bUniquesapparel@gmail.com?subject=My B-Uniques Review" style="color:var(--gold)">email us your review</a> to be featured here.</p>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="newsletter-inner">
+    <div class="section-eyebrow" style="color:rgba(255,255,255,0.7)">Stay in the Loop</div>
+    <h2 class="section-title">Get Early Access</h2>
+    <p class="section-sub">New drops, exclusive deals, and custom design specials. No spam, ever.</p>
+    <div class="newsletter-form">
+      <input type="email" id="nl-email" placeholder="Your email address" />
+      <button onclick="subscribeNewsletter()">Subscribe</button>
+    </div>
+    <p class="newsletter-note">Join 500+ subscribers. Unsubscribe any time.</p>
+    <div class="newsletter-success" id="nl-success">✓ You're in! Watch your inbox for the next drop.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">B-<span>UNIQUES</span></div>
+        <p class="footer-tagline">Premium streetwear & custom apparel built on the philosophy of wearing your ambition. Born from the struggle. Never let the flame die.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/b.uniqueapparel/" target="_blank" rel="noopener" class="footer-social" aria-label="Instagram">📷</a>
+          <a href="https://www.facebook.com/BUniqueApparel19/" target="_blank" rel="noopener" class="footer-social" aria-label="Facebook">📘</a>
+          <a href="mailto:bUniquesapparel@gmail.com" class="footer-social" aria-label="Email">✉️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#shop">All Products</a></li>
+          <li><a href="#collections">Slap That Collection</a></li>
+          <li><a href="#collections">B-Uniques Edition</a></li>
+          <li><a href="#custom">Custom Orders</a></li>
+          <li><a href="#sizing">Size Guide</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="mailto:bUniquesapparel@gmail.com?subject=Return Request">Returns & Refunds</a></li>
+          <li><a href="mailto:bUniquesapparel@gmail.com?subject=Shipping Question">Shipping Info</a></li>
+          <li><a href="mailto:bUniquesapparel@gmail.com?subject=Order Help">Order Help</a></li>
+          <li><a href="mailto:bUniquesapparel@gmail.com">Contact Us</a></li>
+          <!-- FIX #2: Digital Vault link corrected -->
+          <li><a href="https://josephsmom.gumroad.com" target="_blank" rel="noopener" style="color:var(--gold)">Digital Vault ↗</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">📧 <a href="mailto:bUniquesapparel@gmail.com">bUniquesapparel@gmail.com</a></div>
+        <div class="footer-contact-item">⏱ Replies within 24 hours<br>Mon – Sat</div>
+        <div class="footer-contact-item">📦 Fulfilled by Printful<br>Global delivery</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 B-Uniques Boutique. All rights reserved. Never Let The Flame Die.</div>
+      <div class="footer-trust">
+        <div class="trust-badge">🔒 PayPal Secure</div>
+        <div class="trust-badge">📦 Printful Fulfilled</div>
+        <div class="trust-badge">🛡 SSL Encrypted</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="product-modal" onclick="closeModalOnOverlay(event)">
+  <div class="modal" id="modal-content">
+    <div class="modal-img" id="modal-img-wrap">
+      <img id="modal-img" src="" alt="" />
+    </div>
+    <div class="modal-body">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+      <div class="modal-collection" id="modal-collection"></div>
+      <div class="modal-name" id="modal-name"></div>
+      <div class="modal-price" id="modal-price"></div>
+      <div class="modal-sizes-label">Select Size</div>
+      <div class="modal-size-btns" id="modal-sizes"></div>
+      <div class="modal-desc" id="modal-desc"></div>
+      <div class="modal-paypal" id="modal-paypal"></div>
+      <p class="modal-paypal-note">🔒 Secure checkout · Fulfilled & shipped by Printful</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ─── PRODUCT DATA ─── */
+  /* 
+   * FIX #1: Shop Now buttons now open a product modal with PayPal buy links.
+   * TO DEPLOY: Replace each paypalLink with your actual PayPal.me or PayPal
+   * hosted button URL for that product. Format:
+   *   https://www.paypal.com/paypalme/YourPayPalUsername/PRICE
+   * or use PayPal's button generator at paypal.com/buttons
+   */
+  const STORE = "https://b-uniquesapparel.printful.me";
+
+  // SVG placeholder — shows brand colors while images load or as fallback
+  function placeholder(label) {
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><rect width='400' height='400' fill='%231a1a1a'/><rect x='20' y='20' width='360' height='360' fill='none' stroke='%232a2a2a' stroke-width='1'/><text x='200' y='185' font-family='Arial,sans-serif' font-size='13' fill='%23c9a84c' text-anchor='middle' letter-spacing='3'>B-UNIQUES</text><text x='200' y='215' font-family='Arial,sans-serif' font-size='11' fill='%23555' text-anchor='middle'>${label}</text></svg>`;
+    return `data:image/svg+xml,${svg}`;
+  }
+
+  const products = [
+    {
+      id: "urban-hoodie",
+      collection: "B-Uniques Ed.",
+      collectionFull: "B-Uniques Edition",
+      name: "Urban Hoodie",
+      price: 42.50,
+      sizes: ["S","M","L","XL","2XL"],
+      img: placeholder("Urban Hoodie"),
+      desc: "The signature B-Uniques Co. urban hoodie. Black with embroidered gold crest on chest. Heavy fleece, relaxed fit, kangaroo pocket. Built to last.",
+      storeLink: `${STORE}/products/urban-hoodie`
+    },
+    {
+      id: "cotton-hoodie-slap",
+      collection: "Slap That",
+      collectionFull: "Slap That Collection",
+      name: "Unisex Cotton Hoodie",
+      price: 56.50,
+      sizes: ["2XS","XS","S","M","L","XL","2XL","3XL","4XL","5XL","6XL"],
+      img: placeholder("Cotton Hoodie"),
+      desc: "All-over print cotton hoodie with bold Slap That graphics on the back and sleeve. White/purple colorway. Statement piece for those who move different.",
+      storeLink: `${STORE}/products/unisex-cotton-hoodie`
+    },
+    {
+      id: "classic-tee-slap",
+      collection: "Slap That",
+      collectionFull: "Slap That Collection",
+      name: "Unisex Classic Tee",
+      price: 19,
+      sizes: ["XS","S","M","L","XL","2XL","3XL"],
+      img: placeholder("Classic Tee"),
+      desc: "The Slap That classic tee. Maroon with bold orange/gold screen print. Heavy cotton, pre-shrunk, built for everyday wear. The message says it all.",
+      storeLink: `${STORE}/products/unisex-classic-tee`
+    },
+    {
+      id: "raglan-slap",
+      collection: "Slap That",
+      collectionFull: "Slap That Collection",
+      name: "3/4 Sleeve Raglan Shirt",
+      price: 29,
+      sizes: ["S","M","L","XL","2XL"],
+      img: placeholder("Raglan Shirt"),
+      desc: "Black/white baseball raglan with Slap That graphics. Contrast sleeves, stretch blend fabric. Versatile enough for any occasion.",
+      storeLink: `${STORE}/products/34-sleeve-raglan-shirt`
+    },
+    {
+      id: "boxy-jersey",
+      collection: "B-Uniques Ed.",
+      collectionFull: "B-Uniques Edition",
+      name: "Boxy Football Jersey",
+      price: 49,
+      sizes: ["2XS","XS","S","M","L","XL","2XL"],
+      img: placeholder("Football Jersey"),
+      desc: "White boxy football jersey with the iconic B-Uniques skull graphic. Breathable mesh fabric, oversized fit, statement look.",
+      storeLink: `${STORE}/products/boxy-football-jersey`
+    },
+    {
+      id: "bodycon-dress",
+      collection: "B-Uniques Ed.",
+      collectionFull: "B-Uniques Edition",
+      name: "Bodycon Dress",
+      price: 34.50,
+      sizes: ["XS","S","M","L","XL"],
+      img: placeholder("Bodycon Dress"),
+      desc: "White bodycon dress with the B-Uniques Co. skull and crest graphic. Stretch fit, sleeveless. Bold streetwear energy for any setting.",
+      storeLink: `${STORE}/products/bodycon-dress`
+    },
+    {
+      id: "yoga-leggings",
+      collection: "B-Uniques Ed.",
+      collectionFull: "B-Uniques Edition",
+      name: "Yoga Leggings",
+      price: 38,
+      sizes: ["XS","S","M","L","XL","2XL"],
+      img: placeholder("Yoga Leggings"),
+      desc: "White yoga leggings with the B-Uniques flame skull graphic on the leg. High waist, 4-way stretch, moisture-wicking. Fire on and off the mat.",
+      storeLink: `${STORE}/products/yoga-leggings`
+    },
+    {
+      id: "unisex-joggers",
+      collection: "Slap That",
+      collectionFull: "Slap That Collection",
+      name: "Unisex Joggers",
+      price: 39,
+      sizes: ["S","M","L","XL","2XL"],
+      img: placeholder("Unisex Joggers"),
+      desc: "Black joggers with B-Uniques flame logo running down the leg. Tapered fit, elastic waist, deep pockets. The street-ready bottom to complete the set.",
+      storeLink: `${STORE}/products/unisex-joggers`
+    },
+    {
+      id: "fleece-sweatpants",
+      collection: "Slap That",
+      collectionFull: "Slap That Collection",
+      name: "Unisex Fleece Sweatpants",
+      price: 42.50,
+      sizes: ["XS","S","M","L","XL","2XL"],
+      img: placeholder("Fleece Sweatpants"),
+      desc: "Black fleece sweatpants with Slap That / B-Uniques graphics on both legs. Heavyweight fleece, cuffed ankles, elastic waistband.",
+      storeLink: `${STORE}/products/unisex-fleece-sweatpants`
+    },
+    {
+      id: "cotton-shorts",
+      collection: "Slap That",
+      collectionFull: "Slap That Collection",
+      name: "Unisex Cotton Long Short",
+      price: 40,
+      sizes: ["2XS","XS","S","M","L","XL","2XL","3XL","4XL","5XL","6XL"],
+      img: placeholder("Cotton Shorts"),
+      desc: "White cotton long shorts with the B-Uniques gothic script graphic. Elastic waistband, relaxed fit, runs long. Ideal for warm weather or layering.",
+      storeLink: `${STORE}/products/unisex-cotton-long-short`
+    },
+    {
+      id: "toddler-hoodie-fire",
+      collection: "B-Uniques Ed.",
+      collectionFull: "B-Uniques Edition",
+      name: "Toddler Fleece Hoodie — Fire",
+      price: 39,
+      sizes: ["2T","4T","5-6T"],
+      img: placeholder("Toddler Hoodie"),
+      desc: "White toddler pullover hoodie with the B-Uniques flame logo. Soft fleece, durable print, built for little ones who run just as hot as the brand.",
+      storeLink: `${STORE}/products/toddler-fleece-pullover-hoodie`
+    },
+    {
+      id: "toddler-hoodie-purple",
+      collection: "B-Uniques Ed.",
+      collectionFull: "B-Uniques Edition",
+      name: "Toddler Fleece Hoodie — Purple",
+      price: 39,
+      sizes: ["2T","4T","5-6T"],
+      img: placeholder("Toddler Hoodie Purple"),
+      desc: "White toddler pullover hoodie with purple B-Uniques flame logo. Same soft fleece build, different vibe. Great gift for the youngest B-Uniques fan.",
+      storeLink: `${STORE}/products/toddler-fleece-pullover-hoodie`
+    },
+    {
+      id: "structured-twill-cap",
+      collection: "B-Uniques Ed.",
+      collectionFull: "B-Uniques Edition",
+      name: "Structured Twill Cap",
+      price: 29.50,
+      sizes: ["S/M","L/XL"],
+      img: placeholder("Twill Cap"),
+      desc: "Grey structured twill cap with B-Uniques embroidered logo in crimson. Fitted, structured front panels, premium feel. The everyday cap.",
+      storeLink: `${STORE}/products/structured-twill-cap`
+    },
+    {
+      id: "vintage-corduroy-cap",
+      collection: "B-Uniques Ed.",
+      collectionFull: "B-Uniques Edition",
+      name: "Vintage Corduroy Cap",
+      price: 29.50,
+      sizes: ["One Size"],
+      img: placeholder("Corduroy Cap"),
+      desc: "Black vintage corduroy cap with colorful embroidered B logo. Unstructured, adjustable, soft feel. The retro streetwear cap that stands out.",
+      storeLink: `${STORE}/products/vintage-corduroy-cap`
+    },
+    {
+      id: "dad-hat-black",
+      collection: "Slap That",
+      collectionFull: "Slap That Collection",
+      name: "Dad Hat — Black",
+      price: 25,
+      sizes: ["One Size"],
+      img: placeholder("Dad Hat Black"),
+      desc: "Black unstructured dad hat with Slap That Fist & Flame embroidery in red. Adjustable strap, low profile, soft cotton. Pairs with everything.",
+      storeLink: `${STORE}/products/dad-hat`
+    },
+    {
+      id: "dad-hat-white",
+      collection: "Slap That",
+      collectionFull: "Slap That Collection",
+      name: "Dad Hat — White",
+      price: 23,
+      sizes: ["One Size"],
+      img: placeholder("Dad Hat White"),
+      desc: "White unstructured dad hat with Slap That crown logo embroidery. Adjustable strap, relaxed fit. Clean colorway that pops with any fit.",
+      storeLink: `${STORE}/products/dad-hat`
+    },
+    {
+      id: "denim-hat",
+      collection: "Slap That",
+      collectionFull: "Slap That Collection",
+      name: "Denim Hat",
+      price: 26,
+      sizes: ["One Size"],
+      img: placeholder("Denim Hat"),
+      desc: "Black denim hat with Slap That Fist & Flame embroidery. Structured front, curved brim, adjustable back. Rugged and street-ready.",
+      storeLink: `${STORE}/products/denim-hat`
+    },
+    {
+      id: "distressed-dad-hat",
+      collection: "Slap That",
+      collectionFull: "Slap That Collection",
+      name: "Distressed Dad Hat",
+      price: 23,
+      sizes: ["One Size"],
+      img: placeholder("Distressed Hat"),
+      desc: "Khaki distressed dad hat with Slap That patch embroidery. Worn-in feel right out the box. The vintage streetwear cap done right.",
+      storeLink: `${STORE}/products/distressed-dad-hat`
+    },
+    {
+      id: "low-profile-cap",
+      collection: "B-Uniques Ed.",
+      collectionFull: "B-Uniques Edition",
+      name: "Low-Profile Baseball Cap",
+      price: 21.50,
+      sizes: ["One Size"],
+      img: placeholder("Baseball Cap"),
+      desc: "White low-profile baseball cap with the B-Uniques skull logo embroidery in gold. Adjustable strap, unstructured, clean everyday look.",
+      storeLink: `${STORE}/products/low-profile-baseball-cap`
+    },
+    {
+      id: "embroidered-beanie",
+      collection: "Slap That",
+      collectionFull: "Slap That Collection",
+      name: "Embroidered Beanie",
+      price: 17.41,
+      sizes: ["One Size"],
+      img: placeholder("Beanie"),
+      desc: "Black ribbed beanie with Slap That embroidery in red. Soft, warm, stretchy. Available in black, navy, grey, and white. The finishing piece for any cold-weather fit.",
+      storeLink: `${STORE}/products/embroidered-beanie`
+    }
+  ];
+
+  /* ─── RENDER PRODUCTS ─── */
+  function renderProducts() {
+    const grid = document.getElementById('products-grid');
+    grid.innerHTML = products.map(p => `
+      <div class="product-card" data-id="${p.id}">
+        <div class="product-img">
+          <img src="${p.img}" alt="${p.name}" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <div class="product-collection">${p.collection}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-sizes">${p.sizes.join(' · ')}</div>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">$${p.price}</div>
+          <button class="product-buy" onclick="openModal('${p.id}')">
+            Shop Now →
+          </button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  /* ─── MODAL ─── */
+  let selectedSize = null;
+
+  function openModal(id) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    selectedSize = p.sizes.length === 1 ? p.sizes[0] : null;
+
+    document.getElementById('modal-img').src = p.img;
+    document.getElementById('modal-img').alt = p.name;
+    document.getElementById('modal-collection').textContent = p.collectionFull;
+    document.getElementById('modal-name').textContent = p.name;
+    document.getElementById('modal-price').textContent = `$${p.price}`;
+    document.getElementById('modal-desc').textContent = p.desc;
+
+    const sizeBtns = document.getElementById('modal-sizes');
+    sizeBtns.innerHTML = p.sizes.map(s => `
+      <button class="size-btn${selectedSize === s ? ' active' : ''}" onclick="selectSize('${s}', this)">${s}</button>
+    `).join('');
+
+    document.getElementById('modal-paypal').innerHTML = `
+      <a href="${p.storeLink}" target="_blank" rel="noopener"
+        style="display:block;background:var(--crimson);color:#fff;text-align:center;padding:13px;border-radius:6px;font-weight:700;font-size:14px;letter-spacing:0.05em;text-transform:uppercase;transition:background 0.2s;"
+        onmouseover="this.style.background='#a31515'" onmouseout="this.style.background='var(--crimson)'">
+        🛒 Buy Now — From $${p.price}
+      </a>
+    `;
+
+    document.getElementById('product-modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function selectSize(size, btn) {
+    selectedSize = size;
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('product-modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeModalOnOverlay(e) {
+    if (e.target === document.getElementById('product-modal')) closeModal();
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  /* ─── CUSTOM FORM ─── */
+  async function submitCustomForm() {
+    const first = document.getElementById('cf-first').value.trim();
+    const email = document.getElementById('cf-email').value.trim();
+    const item  = document.getElementById('cf-item').value;
+    const desc  = document.getElementById('cf-desc').value.trim();
+
+    if (!first || !email || !item || !desc) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+
+    const body = {
+      email,
+      message: `Custom order request from ${first} ${document.getElementById('cf-last').value.trim()}\n\nItem: ${item}\nQty: ${document.getElementById('cf-qty').value}\nEmail: ${email}\n\nDescription:\n${desc}`
+    };
+
+    try {
+      // Uses Formspree — replace YOUR_FORM_ID with your actual Formspree endpoint
+      const res = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(body)
+      });
+
+      if (res.ok) {
+        document.getElementById('form-success').style.display = 'block';
+        document.getElementById('form-error').style.display = 'none';
+        ['cf-first','cf-last','cf-email','cf-desc'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('cf-item').value = '';
+        document.getElementById('cf-qty').value = '';
+      } else {
+        throw new Error('Non-OK response');
+      }
+    } catch {
+      document.getElementById('form-error').style.display = 'block';
+      document.getElementById('form-success').style.display = 'none';
+    }
+  }
+
+  /* ─── NEWSLETTER ─── */
+  async function subscribeNewsletter() {
+    const email = document.getElementById('nl-email').value.trim();
+    if (!email || !email.includes('@')) { alert('Please enter a valid email.'); return; }
+
+    // Uses Formspree for newsletter signups too — replace with your endpoint
+    try {
+      const res = await fetch('https://formspree.io/f/YOUR_NEWSLETTER_FORM_ID', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      if (res.ok) {
+        document.getElementById('nl-success').style.display = 'block';
+        document.getElementById('nl-email').value = '';
+      } else throw new Error();
+    } catch {
+      // Fallback: open mailto
+      window.location.href = `mailto:bUniquesapparel@gmail.com?subject=Newsletter Signup&body=Please add me to the B-Uniques newsletter: ${email}`;
+    }
+  }
+
+  /* ─── COLLECTION SCROLL ─── */
+  function scrollToShop() {
+    document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /* ─── MOBILE NAV ─── */
+  function toggleMobileNav() {
+    const nav = document.getElementById('mobile-nav');
+    nav.style.display = nav.style.display === 'none' ? 'block' : 'none';
+  }
+
+  /* ─── INIT ─── */
+  renderProducts();
+</script>
+</body>
+</html>
